@@ -4,43 +4,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Welcome Portal</title>
+<title>GHEAN | Welcome Portal</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
 body {
+    min-height: 100vh;
     background: #080b16;
     color: white;
-    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
 }
 
-.box {
+.container {
     width: 100%;
-    max-width: 390px;
-    padding: 35px 28px;
+    max-width: 400px;
     background: #111827;
+    padding: 35px 25px;
     border: 1px solid #263449;
     border-radius: 18px;
+    box-shadow: 0 0 30px #0284c733;
     text-align: center;
-    box-shadow: 0 0 35px #00aaff22;
 }
 
-h2 {
-    font-size: 28px;
+h1 {
+    color: #38bdf8;
     margin-bottom: 10px;
 }
 
-.subtitle {
+p {
     color: #94a3b8;
     margin-bottom: 25px;
 }
@@ -49,453 +49,377 @@ input {
     width: 100%;
     padding: 14px;
     margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #334155;
     background: #1e293b;
     color: white;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    outline: none;
     font-size: 15px;
 }
 
 input:focus {
-    border-color: #38bdf8;
+    outline: 2px solid #38bdf8;
 }
 
 button {
     width: 100%;
     padding: 14px;
-    margin-top: 5px;
-    background: #0284c7;
-    color: white;
+    margin-top: 8px;
     border: none;
     border-radius: 8px;
-    font-size: 15px;
+    background: #0284c7;
+    color: white;
     font-weight: bold;
+    font-size: 15px;
     cursor: pointer;
-    transition: .3s;
 }
 
 button:hover {
     background: #0ea5e9;
 }
 
-.secondary {
+.back {
     background: transparent;
     border: 1px solid #38bdf8;
     color: #38bdf8;
-    margin-top: 12px;
 }
 
-.secondary:hover {
-    background: #1e293b;
+.screen {
+    display: none;
 }
 
-.hidden {
-    display: none !important;
+.screen.active {
+    display: block;
 }
 
-#error, #registerError {
+.error {
     color: #fb7185;
-    font-size: 13px;
     margin-top: 15px;
+    font-size: 14px;
 }
 
-#registerSuccess {
+.success {
     color: #4ade80;
-    font-size: 13px;
     margin-top: 15px;
+    font-size: 14px;
 }
 
-#message {
-    width: 100%;
-    text-align: center;
-    animation: reveal 1.2s ease forwards;
+#welcome h1 {
+    font-size: 38px;
+    line-height: 1.3;
 }
 
-#message h1 {
-    font-size: clamp(35px, 8vw, 75px);
-    color: #38bdf8;
-    text-shadow:
-        0 0 15px #0284c7,
-        0 0 40px #0284c7,
-        0 0 70px #0284c7;
-}
-
-#message p {
-    margin-top: 25px;
-    color: #cbd5e1;
-    letter-spacing: 3px;
-}
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: scale(.5);
-        filter: blur(15px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-        filter: blur(0);
-    }
-}
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN PAGE -->
-<div class="box" id="loginBox">
+<div class="container">
 
-    <h2>WELCOME</h2>
-    <p class="subtitle">Please log in to continue</p>
+    <!-- LOGIN SCREEN -->
+    <section id="login" class="screen active">
 
-    <form id="loginForm">
+        <h1>WELCOME</h1>
+        <p>Please log in to continue.</p>
+
         <input
-            id="loginUser"
+            id="loginUsername"
             type="text"
             placeholder="Username"
-            autocomplete="username"
-            required>
+            autocomplete="username">
 
         <input
-            id="loginPass"
+            id="loginPassword"
             type="password"
             placeholder="Password"
-            autocomplete="current-password"
-            required>
+            autocomplete="current-password">
 
-        <button type="submit">LOGIN</button>
-    </form>
+        <button type="button" onclick="loginUser()">
+            LOGIN
+        </button>
 
-    <button class="secondary" id="openRegister">
-        CREATE ACCOUNT
-    </button>
+        <button type="button" class="back"
+            onclick="openRegister()">
+            CREATE ACCOUNT
+        </button>
 
-    <p id="error" role="alert"></p>
-</div>
+        <div id="loginMessage" class="error"></div>
+
+    </section>
 
 
-<!-- CREATE ACCOUNT PAGE -->
-<div class="box hidden" id="registerBox">
+    <!-- REGISTER SCREEN -->
+    <section id="register" class="screen">
 
-    <h2>CREATE ACCOUNT</h2>
-    <p class="subtitle">Register your new account</p>
-
-    <form id="registerForm">
+        <h1>CREATE ACCOUNT</h1>
+        <p>Create your new account below.</p>
 
         <input
-            id="newUser"
+            id="registerUsername"
             type="text"
             placeholder="Create Username"
-            autocomplete="username"
-            required>
+            autocomplete="username">
 
         <input
-            id="newPass"
+            id="registerPassword"
             type="password"
             placeholder="Create Password"
-            autocomplete="new-password"
-            required>
+            autocomplete="new-password">
 
         <input
-            id="confirmPass"
+            id="confirmPassword"
             type="password"
             placeholder="Confirm Password"
-            autocomplete="new-password"
-            required>
+            autocomplete="new-password">
 
-        <button type="submit">REGISTER</button>
+        <button type="button" onclick="createAccount()">
+            REGISTER
+        </button>
 
-    </form>
+        <button type="button" class="back"
+            onclick="openLogin()">
+            BACK TO LOGIN
+        </button>
 
-    <button class="secondary" id="backToLogin">
-        BACK TO LOGIN
-    </button>
+        <div id="registerMessage"></div>
 
-    <p id="registerError" role="alert"></p>
-    <p id="registerSuccess" role="status"></p>
-</div>
+    </section>
 
 
-<!-- WELCOME SCREEN -->
-<div id="message" class="hidden">
+    <!-- WELCOME SCREEN -->
+    <section id="welcome" class="screen">
 
-    <h1>
-        SORRY SIR<br>
-        NA LATE KO OG PASA
-    </h1>
+        <h1>
+            SORRY SIR<br>
+            NA LATE KO OG PASA
+        </h1>
 
-    <p>THANK YOU FOR YOUR UNDERSTANDING</p>
+        <p>THANK YOU FOR YOUR UNDERSTANDING</p>
 
-    <button class="secondary" id="logoutButton"
-        style="max-width:250px;">
-        LOG OUT
-    </button>
+        <button type="button" onclick="logoutUser()">
+            LOG OUT
+        </button>
+
+    </section>
 
 </div>
 
 
 <script>
-"use strict";
+
+// ==================================
+// SCREEN SWITCHING
+// ==================================
+
+function showScreen(screenName) {
+
+    document.querySelectorAll(".screen").forEach(function(screen) {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenName).classList.add("active");
+
+}
+
+function openLogin() {
+    showScreen("login");
+
+    document.getElementById("registerMessage").textContent = "";
+    document.getElementById("loginMessage").textContent = "";
+}
+
+function openRegister() {
+    showScreen("register");
+
+    document.getElementById("registerMessage").textContent = "";
+}
+
 
 // ==================================
 // ACCOUNT STORAGE
 // ==================================
 
-const STORAGE_KEY = "ghean_registered_accounts";
-
 function getAccounts() {
+
     try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        const accounts = saved ? JSON.parse(saved) : {};
-
-        return accounts && typeof accounts === "object"
-            && !Array.isArray(accounts) ? accounts : {};
-
+        return JSON.parse(
+            localStorage.getItem("gheanAccounts") || "{}"
+        );
     } catch (error) {
         return null;
     }
+
 }
 
 function saveAccounts(accounts) {
+
     try {
         localStorage.setItem(
-            STORAGE_KEY,
+            "gheanAccounts",
             JSON.stringify(accounts)
         );
+
         return true;
 
     } catch (error) {
         return false;
     }
+
 }
 
 
 // ==================================
-// PAGE ELEMENTS
+// CREATE ACCOUNT
 // ==================================
 
-const loginBox = document.getElementById("loginBox");
-const registerBox = document.getElementById("registerBox");
-const message = document.getElementById("message");
+function createAccount() {
 
-const loginForm = document.getElementById("loginForm");
-const registerForm = document.getElementById("registerForm");
+    const username = document.getElementById(
+        "registerUsername"
+    ).value.trim();
 
-const errorMessage = document.getElementById("error");
-const registerError = document.getElementById("registerError");
-const registerSuccess = document.getElementById("registerSuccess");
+    const password = document.getElementById(
+        "registerPassword"
+    ).value;
 
+    const confirm = document.getElementById(
+        "confirmPassword"
+    ).value;
 
-// ==================================
-// PAGE NAVIGATION
-// ==================================
+    const message = document.getElementById(
+        "registerMessage"
+    );
 
-function showLogin() {
-    loginBox.classList.remove("hidden");
-    registerBox.classList.add("hidden");
-    message.classList.add("hidden");
+    message.className = "error";
+    message.textContent = "";
 
-    errorMessage.textContent = "";
-    registerError.textContent = "";
-    registerSuccess.textContent = "";
-}
-
-function showRegister() {
-    loginBox.classList.add("hidden");
-    registerBox.classList.remove("hidden");
-    message.classList.add("hidden");
-
-    registerError.textContent = "";
-    registerSuccess.textContent = "";
-}
-
-function showWelcome() {
-    loginBox.classList.add("hidden");
-    registerBox.classList.add("hidden");
-    message.classList.remove("hidden");
-}
-
-
-// ==================================
-// OPEN CREATE ACCOUNT GUI
-// ==================================
-
-document.getElementById("openRegister")
-    .addEventListener("click", showRegister);
-
-
-// ==================================
-// RETURN TO LOGIN GUI
-// ==================================
-
-document.getElementById("backToLogin")
-    .addEventListener("click", showLogin);
-
-
-// ==================================
-// REGISTER NEW ACCOUNT
-// ==================================
-
-registerForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    registerError.textContent = "";
-    registerSuccess.textContent = "";
-
-    const username = document.getElementById("newUser")
-        .value.trim();
-
-    const password = document.getElementById("newPass")
-        .value;
-
-    const confirmPassword = document.getElementById("confirmPass")
-        .value;
-
-    if (!username || !password || !confirmPassword) {
-        registerError.textContent =
-            "Please complete all fields.";
+    if (username === "" || password === "" || confirm === "") {
+        message.textContent = "Please fill in all fields.";
         return;
     }
 
     if (username.length < 3) {
-        registerError.textContent =
-            "Username must have at least 3 characters.";
+        message.textContent = "Username must have at least 3 characters.";
         return;
     }
 
     if (password.length < 6) {
-        registerError.textContent =
-            "Password must have at least 6 characters.";
+        message.textContent = "Password must have at least 6 characters.";
         return;
     }
 
-    if (password !== confirmPassword) {
-        registerError.textContent =
-            "Passwords do not match!";
+    if (password !== confirm) {
+        message.textContent = "Passwords do not match.";
         return;
     }
 
     const accounts = getAccounts();
 
     if (accounts === null) {
-        registerError.textContent =
-            "Browser storage is unavailable.";
+        message.textContent = "Browser storage is unavailable.";
         return;
     }
 
-    const usernameKey = username.toLowerCase();
+    const key = username.toLowerCase();
 
-    if (accounts[usernameKey]) {
-        registerError.textContent =
-            "This username is already registered.";
+    if (accounts[key]) {
+        message.textContent = "Username already exists.";
         return;
     }
 
-    // Save the new account
-    accounts[usernameKey] = {
+    accounts[key] = {
         username: username,
         password: password
     };
 
-    const saved = saveAccounts(accounts);
-
-    if (!saved) {
-        registerError.textContent =
-            "Unable to save account. Check browser storage.";
+    if (!saveAccounts(accounts)) {
+        message.textContent = "Could not save account.";
         return;
     }
 
-    registerSuccess.textContent =
-        "Account created successfully! You can now log in.";
+    message.className = "success";
+    message.textContent = "Account created successfully!";
 
-    registerForm.reset();
+    document.getElementById("registerUsername").value = "";
+    document.getElementById("registerPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
 
-    // Return to login after successful registration
     setTimeout(function() {
-        showLogin();
 
-        document.getElementById("loginUser").value = username;
-        document.getElementById("loginPass").focus();
+        openLogin();
+
+        document.getElementById("loginUsername").value = username;
 
     }, 1200);
 
-});
+}
 
 
 // ==================================
 // LOGIN
 // ==================================
 
-loginForm.addEventListener("submit", function(event) {
+function loginUser() {
 
-    event.preventDefault();
+    const username = document.getElementById(
+        "loginUsername"
+    ).value.trim();
 
-    errorMessage.textContent = "";
+    const password = document.getElementById(
+        "loginPassword"
+    ).value;
 
-    const username = document.getElementById("loginUser")
-        .value.trim();
+    const message = document.getElementById("loginMessage");
 
-    const password = document.getElementById("loginPass")
-        .value;
+    message.textContent = "";
 
-    if (!username || !password) {
-        errorMessage.textContent =
-            "Please enter your username and password.";
+    if (username === "" || password === "") {
+        message.textContent = "Enter your username and password.";
         return;
     }
 
-    // Check registered accounts
+    // Original demonstration account
+    if (
+        username.toLowerCase() === "berenio" &&
+        password === "123456"
+    ) {
+        showScreen("welcome");
+        return;
+    }
+
     const accounts = getAccounts();
 
     if (accounts === null) {
-        errorMessage.textContent =
-            "Browser storage is unavailable.";
+        message.textContent = "Browser storage is unavailable.";
         return;
     }
 
-    const usernameKey = username.toLowerCase();
-    const account = accounts[usernameKey];
+    const account = accounts[username.toLowerCase()];
 
-    // Original demo account
-    const isDemoAccount =
-        username.toLowerCase() === "berenio" &&
-        password === "123456";
+    if (account && account.password === password) {
 
-    // Check registered account
-    const isRegisteredAccount =
-        account && account.password === password;
+        showScreen("welcome");
 
-    if (isDemoAccount || isRegisteredAccount) {
-        showWelcome();
     } else {
-        errorMessage.textContent =
-            "Incorrect username or password.";
+
+        message.textContent = "Incorrect username or password.";
+
     }
 
-});
+}
 
 
 // ==================================
 // LOG OUT
 // ==================================
 
-document.getElementById("logoutButton")
-    .addEventListener("click", function() {
+function logoutUser() {
 
-        loginForm.reset();
-        showLogin();
+    document.getElementById("loginUsername").value = "";
+    document.getElementById("loginPassword").value = "";
 
-    });
+    openLogin();
 
-
-// ==================================
-// INITIAL PAGE
-// ==================================
-
-showLogin();
+}
 
 </script>
 
