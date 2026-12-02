@@ -3,223 +3,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BioModel | Account Access</title>
+<title>Welcome Portal</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Arial,sans-serif}
-body{min-height:100vh;display:grid;place-items:center;padding:20px;color:#fff;background:radial-gradient(circle at 15% 15%,#0b2c66 0,transparent 35%),radial-gradient(circle at 85% 85%,#09204b 0,transparent 35%),#020817}
-.card{width:min(100%,520px);padding:32px;border:1px solid #2464ba;border-radius:22px;background:rgba(3,15,43,.96);box-shadow:0 0 35px #075bea25,0 0 80px #075bea12}
-header{text-align:center;margin-bottom:25px}h1{font-size:29px;margin-bottom:8px}header p,.muted{color:#9bb1d4;font-size:14px}
-.tabs{display:flex;gap:8px;padding:5px;margin-bottom:24px;border-radius:12px;background:#071733}
-.tab{flex:1;padding:12px;border:0;border-radius:9px;background:transparent;color:#9bb1d4;cursor:pointer}
-.tab.active,.primary{background:linear-gradient(135deg,#075bea,#1689ff);color:white}
-label{display:block;margin:16px 0 7px;color:#c5d5f5;font-size:14px}
-input:not([type=checkbox]){width:100%;padding:13px 14px;border:1px solid #174b91;border-radius:10px;outline:none;background:#071a38;color:white}
-input:focus{border-color:#1689ff;box-shadow:0 0 10px #1689ff35}
-input::placeholder{color:#7188ad}
-.pw{position:relative}.pw input{padding-right:54px}.eye{position:absolute;right:9px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#a9ceff;font-size:18px;padding:6px;cursor:pointer}
-.options{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 20px;font-size:13px}
-.remember{display:flex;align-items:center;gap:7px;color:#b5c7e5}.remember label{margin:0}.remember input{accent-color:#1689ff}
-a{color:#55adff;text-decoration:none}a:hover{text-decoration:underline}
-button{font-size:14px}.primary,.secondary,.logout{width:100%;padding:14px;margin-top:20px;border:0;border-radius:10px;font-weight:600;cursor:pointer}
-.primary{box-shadow:0 5px 18px #0066ff40}.primary:hover{filter:brightness(1.12)}
-.secondary{background:transparent;border:1px solid #24528c;color:#c5d5f5;margin-top:10px}
-.logout{background:#a91f36;color:white}.logout:hover{background:#c82b45}
-.hidden{display:none!important}
-.notice{margin-top:17px;padding:12px;border-radius:9px;text-align:center;font-size:13px;background:#102b50;color:#c5ddff}
-.notice.error{background:#421c2a;color:#ffb2bd;border:1px solid #a8324a}
-.notice.success{background:#12392e;color:#8ff0bd;border:1px solid #168c5b}
-.info{margin-top:20px;padding:19px;border:1px solid #24528c;border-radius:13px;background:#071a38}
-.info h3{color:#70b4ff;font-size:17px;margin-bottom:14px}
-.row{padding:12px 0;border-bottom:1px solid #ffffff16;display:grid;gap:5px}
-.row:last-child{border:0}.row span{font-size:12px;color:#8fa6ca}.row strong{font-size:14px;overflow-wrap:anywhere}
-@media(max-width:440px){.card{padding:24px 19px}.options{align-items:flex-start}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080b16;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.box {
+    width: 100%;
+    max-width: 390px;
+    padding: 35px 28px;
+    background: #111827;
+    border: 1px solid #263449;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 0 35px #00aaff22;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #1e293b;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: #38bdf8;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    margin-top: 12px;
+}
+
+.secondary:hover {
+    background: #1e293b;
+}
+
+.hidden {
+    display: none;
+}
+
+#error, #registerError {
+    color: #fb7185;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+#registerSuccess {
+    color: #4ade80;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+#message {
+    display: none;
+    text-align: center;
+    animation: reveal 2s ease forwards;
+}
+
+#message h1 {
+    font-size: clamp(35px, 8vw, 75px);
+    color: #38bdf8;
+    text-shadow:
+        0 0 15px #0284c7,
+        0 0 40px #0284c7,
+        0 0 70px #0284c7;
+}
+
+#message p {
+    margin-top: 25px;
+    color: #cbd5e1;
+    letter-spacing: 3px;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+        filter: blur(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
 </style>
 </head>
+
 <body>
-<main class="card">
-<header><h1>BioSync</h1><p>Sign in or create an account to continue.</p></header>
 
-<div class="tabs" id="tabs">
-<button class="tab active" id="loginTab" type="button">Login</button>
-<button class="tab" id="signupTab" type="button">Sign Up</button>
+<!-- LOGIN PAGE -->
+<div class="box" id="loginBox">
+
+    <h2>WELCOME</h2>
+    <p class="subtitle">Please log in to continue</p>
+
+    <input
+        id="loginUser"
+        type="text"
+        placeholder="Username">
+
+    <input
+        id="loginPass"
+        type="password"
+        placeholder="Password">
+
+    <button onclick="login()">LOGIN</button>
+
+    <button class="secondary"
+        onclick="showRegister()">
+        CREATE ACCOUNT
+    </button>
+
+    <p id="error"></p>
 </div>
 
-<section id="loginSection">
-<form id="loginForm">
-<label for="loginEmail">Gmail / Email</label>
-<input id="loginEmail" type="email" placeholder="Enter your email" autocomplete="username" required>
-<label for="loginPassword">Password</label>
-<div class="pw"><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="eye" type="button" data-target="loginPassword" aria-label="Show password">👁</button></div>
-<div class="options">
-<label class="remember"><input id="rememberMe" type="checkbox"> Remember Me</label>
-<a href="#" id="forgotLink">Forgot Password?</a>
+
+<!-- REGISTER PAGE -->
+<div class="box hidden" id="registerBox">
+
+    <h2>CREATE ACCOUNT</h2>
+    <p class="subtitle">Register your account</p>
+
+    <input
+        id="newUser"
+        type="text"
+        placeholder="Create Username">
+
+    <input
+        id="newPass"
+        type="password"
+        placeholder="Create Password">
+
+    <input
+        id="confirmPass"
+        type="password"
+        placeholder="Confirm Password">
+
+    <button onclick="register()">REGISTER</button>
+
+    <button class="secondary"
+        onclick="showLogin()">
+        BACK TO LOGIN
+    </button>
+
+    <p id="registerError"></p>
+    <p id="registerSuccess"></p>
 </div>
-<button class="primary" type="submit">Log In</button>
-</form>
-</section>
 
-<section id="signupSection" class="hidden">
-<form id="signupForm">
-<label for="signupName">Account Name</label><input id="signupName" type="text" placeholder="Enter your account name" autocomplete="name" required>
-<label for="signupEmail">Gmail / Email</label><input id="signupEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
-<label for="signupPassword">Password</label>
-<div class="pw"><input id="signupPassword" type="password" placeholder="Create a password" autocomplete="new-password" required><button class="eye" type="button" data-target="signupPassword" aria-label="Show password">👁</button></div>
-<label for="confirmPassword">Confirm Password</label>
-<div class="pw"><input id="confirmPassword" type="password" placeholder="Confirm your password" autocomplete="new-password" required><button class="eye" type="button" data-target="confirmPassword" aria-label="Show password">👁</button></div>
-<button class="primary" type="submit">Register Now</button>
-</form>
-</section>
 
-<section id="forgotSection" class="hidden">
-<h2>Reset Password</h2><p class="muted" style="margin-top:7px">Enter your account details and create a new password.</p>
-<form id="resetForm">
-<label for="resetName">Account Name</label><input id="resetName" type="text" placeholder="Enter your account name" required>
-<label for="resetEmail">Gmail / Email</label><input id="resetEmail" type="email" placeholder="Enter your email" required>
-<label for="newPassword">New Password</label>
-<div class="pw"><input id="newPassword" type="password" placeholder="Enter new password" required><button class="eye" type="button" data-target="newPassword" aria-label="Show password">👁</button></div>
-<label for="confirmNewPassword">Confirm New Password</label>
-<div class="pw"><input id="confirmNewPassword" type="password" placeholder="Confirm new password" required><button class="eye" type="button" data-target="confirmNewPassword" aria-label="Show password">👁</button></div>
-<button class="primary" type="submit">Reset Password</button>
-<button class="secondary" id="backToLogin" type="button">Back to Login</button>
-</form>
-</section>
+<!-- SUCCESS MESSAGE -->
+<div id="message">
 
-<section id="dashboardSection" class="hidden">
-<h2 id="welcomeMessage">Hello!</h2><p class="muted" style="margin-top:7px">Welcome to your account.</p>
-<div class="info"><h3>Account Information</h3>
-<div class="row"><span>Account Name</span><strong id="displayName">-</strong></div>
-<div class="row"><span>Email Address</span><strong id="displayEmail">-</strong></div>
-<div class="row"><span>Account Type</span><strong>Standard User</strong></div>
+    <h1>
+        SORRY SIR<br>
+        NA LATE KO OG PASA
+    </h1>
+
+    <p>THANK YOU FOR YOUR UNDERSTANDING</p>
+
 </div>
-<button class="logout" id="logoutBtn" type="button">Log Out</button>
-</section>
 
-<div id="message" class="notice hidden" role="status" aria-live="polite"></div>
-<p class="muted" style="margin-top:18px;font-size:11px;text-align:center">Offline demo · Accounts are stored in this browser on this device.</p>
-</main>
 
 <script>
-(() => {
-"use strict";
-const KEY = "offlineAccounts";
-const $ = id => document.getElementById(id);
-const sections = ["loginSection","signupSection","forgotSection","dashboardSection"];
-let noticeTimer;
 
-function accounts(){
-  try { const value = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(value) ? value : []; }
-  catch { return []; }
-}
-function saveAccounts(list){ localStorage.setItem(KEY, JSON.stringify(list)); }
-function showMessage(text,type="success"){
-  clearTimeout(noticeTimer); $("message").textContent=text;
-  $("message").className="notice "+type;
-  noticeTimer=setTimeout(()=>$("message").classList.add("hidden"),4500);
-}
-function clearMessage(){ clearTimeout(noticeTimer); $("message").classList.add("hidden"); }
-function show(view){
-  clearMessage(); sections.forEach(id=>$(id).classList.add("hidden"));
-  $("tabs").classList.toggle("hidden",view!=="login" && view!=="signup");
-  $(view+"Section").classList.remove("hidden");
-  $("loginTab").classList.toggle("active",view==="login");
-  $("signupTab").classList.toggle("active",view==="signup");
-}
-function salt(){
-  const bytes=crypto.getRandomValues(new Uint8Array(16));
-  return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
-}
-async function hash(password,s){
-  if(!crypto.subtle) throw new Error("Secure password hashing is unavailable in this browser. Try opening this file in an up-to-date Chrome or Edge browser.");
-  const data=new TextEncoder().encode(s+password);
-  const digest=await crypto.subtle.digest("SHA-256",data);
-  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
-}
-function dashboard(account){
-  $("welcomeMessage").textContent="Hello, "+account.name+"!";
-  $("displayName").textContent=account.name;
-  $("displayEmail").textContent=account.email;
-  show("dashboard");
-}
-$("loginTab").addEventListener("click",()=>show("login"));
-$("signupTab").addEventListener("click",()=>show("signup"));
-$("forgotLink").addEventListener("click",e=>{e.preventDefault();show("forgot");});
-$("backToLogin").addEventListener("click",()=>show("login"));
+// DEMO LOGIN CREDENTIALS
+const demoUsername = "Berenio";
+const demoPassword = "123456";
 
-document.querySelectorAll(".eye").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const field=$(button.dataset.target);
-    const visible=field.type==="password";
-    field.type=visible?"text":"password";
-    button.textContent=visible?"🙈":"👁";
-    button.setAttribute("aria-label",visible?"Hide password":"Show password");
-  });
-});
+// REGISTERED ACCOUNTS
+let accounts = JSON.parse(
+    localStorage.getItem("accounts") || "{}"
+);
 
-$("signupForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const name=$("signupName").value.trim();
-  const email=$("signupEmail").value.trim().toLowerCase();
-  const password=$("signupPassword").value;
-  const confirm=$("confirmPassword").value;
-  if(password.length<6){showMessage("Password must be at least 6 characters.","error");return;}
-  if(password!==confirm){showMessage("Passwords do not match.","error");return;}
-  const list=accounts();
-  if(list.some(a=>a.email===email)){showMessage("An account with this email already exists.","error");return;}
-  try{
-    const s=salt(), passwordHash=await hash(password,s);
-    list.push({name,email,salt:s,passwordHash}); saveAccounts(list);
-    e.target.reset(); show("login"); showMessage("Account created. You can now log in.");
-  }catch(err){showMessage(err.message||"Registration failed.","error");}
-});
 
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const email=$("loginEmail").value.trim().toLowerCase();
-  const password=$("loginPassword").value;
-  const account=accounts().find(a=>a.email===email);
-  if(!account){showMessage("Account not found. Check your email.","error");return;}
-  try{
-    if(await hash(password,account.salt)!==account.passwordHash){showMessage("Incorrect password.","error");return;}
-    const session=JSON.stringify({email:account.email});
-    if($("rememberMe").checked){localStorage.setItem("offlineActiveAccount",session);sessionStorage.removeItem("offlineActiveAccount");}
-    else{sessionStorage.setItem("offlineActiveAccount",session);localStorage.removeItem("offlineActiveAccount");}
-    e.target.reset(); dashboard(account);
-  }catch(err){showMessage(err.message||"Login failed.","error");}
-});
+// SHOW LOGIN
+function showLogin() {
 
-$("resetForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const name=$("resetName").value.trim().toLowerCase();
-  const email=$("resetEmail").value.trim().toLowerCase();
-  const password=$("newPassword").value;
-  if(password.length<6){showMessage("New password must be at least 6 characters.","error");return;}
-  if(password!==$("confirmNewPassword").value){showMessage("New passwords do not match.","error");return;}
-  const list=accounts(), index=list.findIndex(a=>a.name.toLowerCase()===name&&a.email===email);
-  if(index<0){showMessage("Account name and email do not match.","error");return;}
-  try{
-    const s=salt(); list[index].salt=s; list[index].passwordHash=await hash(password,s);
-    saveAccounts(list); e.target.reset(); show("login"); showMessage("Password reset. You can now log in.");
-  }catch(err){showMessage(err.message||"Password reset failed.","error");}
-});
+    document.getElementById("loginBox")
+        .classList.remove("hidden");
 
-$("logoutBtn").addEventListener("click",()=>{
-  localStorage.removeItem("offlineActiveAccount");
-  sessionStorage.removeItem("offlineActiveAccount");
-  show("login"); showMessage("You have logged out.");
-});
+    document.getElementById("registerBox")
+        .classList.add("hidden");
 
-function restore(){
-  let raw=localStorage.getItem("offlineActiveAccount")||sessionStorage.getItem("offlineActiveAccount");
-  if(!raw){show("login");return;}
-  try{
-    const session=JSON.parse(raw);
-    const account=accounts().find(a=>a.email===session.email);
-    if(account) dashboard(account);
-    else{localStorage.removeItem("offlineActiveAccount");sessionStorage.removeItem("offlineActiveAccount");show("login");}
-  }catch{localStorage.removeItem("offlineActiveAccount");sessionStorage.removeItem("offlineActiveAccount");show("login");}
 }
-restore();
-})();
-</script>
-</body>
-  </html>
+
+
+// SHOW REGISTER
+function showRegister() {
+
+    document.getElementById("loginBox")
+        .classList.add("hidden");
+
+    document.getElementById("registerBox")
+        .classList.remove("hidden");
+
+}
+
+
+// CREATE ACCOUNT
+function register() {
+
+    let user = document.getElementById("newUser")
+        .value.trim();
+
+    let pass = document.getElementById("newPass")
+        .value;
+
+    let confirm = document.getElementById("confirmPass")
+        .value;
+
+    let error = document.getElementById("registerError");
+    let success = document.getElementById("registerSuccess");
+
+    error.innerText = "";
+    success.innerText = "";
+
+    if (!user || !pass || !confirm) {
+        error.innerText = "Please fill in all fields.";
+        return;
+    }
+
+    if (pass.length < 6) {
+        error.innerText = "Password must be at least 6 characters.";
+        return;
+    }
+
+    if (pass !== confirm) {
+        error.innerText = "Passwords do not match!";
+        return;
+    }
+
+    if (
+        user.toLowe
